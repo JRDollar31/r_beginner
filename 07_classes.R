@@ -9,27 +9,27 @@
 # ==========================================
 # 1. S3 类的基本概念
 # ==========================================
-print("=== S3 类的基本概念 ===")
+print("=== S3 Class Basics ===")
 
 # S3 类的核心：给对象添加 class 属性
 # 然后为这个类定义 generic 函数 (泛型函数)
 
 # 创建一个简单的对象并设置类
 person <- list(
-  name = "张三",
+  name = "Zhang San",
   age = 25,
   email = "zhangsan @example.com"
 )
-class(person) <- "person"
+class(person) <- "Person"
 
-print("创建了一个 person 类的对象:")
+print("Created a Person class object:")
 print(person)
-print(paste("对象的类:", class(person)))
+print(paste("Object Class:", class(person)))
 
 # ==========================================
 # 2. 定义泛型函数和方法
 # ==========================================
-print("\n=== 定义泛型函数和方法 ===")
+print("\n=== Defining Generic Functions and Methods ===")
 
 # 定义一个泛型函数 (generic function)
 print_info <- function(x) {
@@ -37,11 +37,11 @@ print_info <- function(x) {
 }
 
 # 为 person 类定义方法
-print_info.person <- function(x) {
-  cat("=== 人员信息 ===\n")
-  cat("姓名:", x$name, "\n")
-  cat("年龄:", x$age, "\n")
-  cat("邮箱:", x$email, "\n")
+print_info.Person <- function(x) {
+  cat("=== Person Info ===\n")
+  cat("Name:", x$name, "\n")
+  cat("Age:", x$age, "\n")
+  cat("Email:", x$email, "\n")
 }
 
 # 测试
@@ -50,34 +50,34 @@ print_info(person)
 # ==========================================
 # 3. 构造函数 (推荐做法)
 # ==========================================
-print("\n=== 构造函数 ===")
+print("\n=== Constructor Function ===")
 
 # 创建一个更完整的 person 构造函数
 new_person <- function(name, age, email) {
   # 参数验证
   if (missing(name) || !is.character(name)) {
-    stop("name 必须是字符型")
+    stop("name must be a character")
   }
   if (missing(age) || !is.numeric(age) || age < 0) {
-    stop("age 必须是正数")
+    stop("age must be a positive number")
   }
-  
+
   # 创建对象
   person_obj <- list(
     name = name,
     age = age,
     email = email
   )
-  
+
   # 设置类
-  class(person_obj) <- "person"
-  
+  class(person_obj) <- "Person"
+
   return(person_obj)
 }
 
 # 使用构造函数创建对象
-p1 <- new_person("李四", 30, "lisi @example.com")
-p2 <- new_person("王五", 28, "wangwu @example.com")
+p1 <- new_person("Li Si", 30, "lisi @example.com")
+p2 <- new_person("Wang Wu", 28, "wangwu @example.com")
 
 print_info(p1)
 print_info(p2)
@@ -85,12 +85,12 @@ print_info(p2)
 # ==========================================
 # 4. 为同一个泛型函数定义多个方法
 # ==========================================
-print("\n=== 多态性演示 ===")
+print("\n=== Polymorphism Demo ===")
 
 # 为默认情况定义方法
 print_info.default <- function(x) {
-  cat("这是一个普通对象:\n")
-  print(x)
+  cat("This is a regular object:\n")
+  print.default(x)
 }
 
 # 测试默认方法
@@ -98,14 +98,14 @@ print_info(c(1, 2, 3))  # 会调用 print_info.default
 
 # 为 data.frame 定义方法
 print_info.data.frame <- function(x) {
-  cat("=== 数据框信息 ===\n")
-  cat("行数:", nrow(x), "\n")
-  cat("列数:", ncol(x), "\n")
-  cat("列名:", paste(names(x), collapse = ", "), "\n")
+  cat("=== Data Frame Info ===\n")
+  cat("Rows:", nrow(x), "\n")
+  cat("Cols:", ncol(x), "\n")
+  cat("Columns:", paste(names(x), collapse = ", "), "\n")
 }
 
 df <- data.frame(
-  name = c("张三", "李四"),
+  name = c("Zhang San", "Li Si"),
   age = c(25, 30)
 )
 print_info(df)
@@ -113,7 +113,7 @@ print_info(df)
 # ==========================================
 # 5. 定义更多方法 (summary, plot 等)
 # ==========================================
-print("\n=== 自定义 summary 方法 ===")
+print("\n=== Custom summary Method ===")
 
 # summary 泛型函数
 summary_person <- function(x) {
@@ -121,18 +121,18 @@ summary_person <- function(x) {
 }
 
 # summary 方法
-summary_person.person <- function(x) {
-  cat("=== 人员摘要 ===\n")
-  cat("姓名:", x$name, "\n")
-  cat("年龄:", x$age, "岁\n")
-  
+summary_person.Person <- function(x) {
+  cat("=== Person Summary ===\n")
+  cat("Name:", x$name, "\n")
+  cat("Age:", x$age, "years\n")
+
   # 年龄分类
   if (x$age < 18) {
-    cat("类别：未成年\n")
+    cat("Category: Minor\n")
   } else if (x$age < 60) {
-    cat("类别：成年人\n")
+    cat("Category: Adult\n")
   } else {
-    cat("类别：老年人\n")
+    cat("Category: Senior\n")
   }
 }
 
@@ -141,20 +141,20 @@ summary_person(p1)
 # ==========================================
 # 6. 运算符重载
 # ==========================================
-print("\n=== 运算符重载 ===")
+print("\n=== Operator Overloading ===")
 
 # 重载 [ 运算符来获取属性
-`[.person` <- function(x, key) {
+`[.Person` <- function(x, key) {
   return(x[[key]])
 }
 
-print(paste("p1 的姓名:", p1["name"]))
-print(paste("p1 的年龄:", p1["age"]))
+print(paste("p1 Name:", p1["name"]))
+print(paste("p1 Age:", p1["age"]))
 
 # ==========================================
 # 7. 继承
 # ==========================================
-print("\n=== 继承演示 ===")
+print("\n=== Inheritance Demo ===")
 
 # 创建学生类 (继承自 person)
 new_student <- function(name, age, email, student_id, major) {
@@ -165,24 +165,24 @@ new_student <- function(name, age, email, student_id, major) {
   student$student_id <- student_id
   student$major <- major
   
-  # 设置继承 (student 继承自 person)
-  class(student) <- c("student", "person")
+  # 设置继承 (student 继承自 Person)
+  class(student) <- c("student", "Person")
   
   return(student)
 }
 
 # 创建学生对象
-s1 <- new_student("赵六", 20, "zhaoliu @university.edu", "2024001", "计算机科学")
+s1 <- new_student("Zhao Liu", 20, "zhaoliu @university.edu", "2024001", "Computer Science")
 
 print_info(s1)  # 会调用 print_info.student (如果存在) 或 print_info.person
 
 # 为学生类定义特有的方法
 print_info.student <- function(x) {
-  cat("=== 学生信息 ===\n")
-  cat("姓名:", x$name, "\n")
-  cat("学号:", x$student_id, "\n")
-  cat("专业:", x$major, "\n")
-  cat("年龄:", x$age, "\n")
+  cat("=== Student Info ===\n")
+  cat("Name:", x$name, "\n")
+  cat("Student ID:", x$student_id, "\n")
+  cat("Major:", x$major, "\n")
+  cat("Age:", x$age, "\n")
 }
 
 print_info(s1)  # 现在会调用 print_info.student
@@ -190,7 +190,7 @@ print_info(s1)  # 现在会调用 print_info.student
 # ==========================================
 # 8. 完整的实际例子：矩形类
 # ==========================================
-print("\n=== 完整例子：矩形类 ===")
+print("\n=== Complete Example: Rectangle Class ===")
 
 # 构造函数
 new_rectangle <- function(width, height, color = "white") {
@@ -234,29 +234,29 @@ scale_rect.rectangle <- function(x, factor) {
 
 # 打印方法
 print.rectangle <- function(x) {
-  cat("矩形 (", x$width, "x", x$height, ", 颜色:", x$color, ")\n", sep = "")
+  cat("Rectangle(", x$width, "x", x$height, ", Color:", x$color, ")\n", sep = "")
 }
 
 # 使用矩形类
 r1 <- new_rectangle(5, 3, "red")
 print(r1)
-print(paste("面积:", area(r1)))
-print(paste("周长:", perimeter(r1)))
+print(paste("Area:", area(r1)))
+print(paste("Perimeter:", perimeter(r1)))
 
 r2 <- scale_rect(r1, 2)
 print(r2)
-print(paste("缩放后面积:", area(r2)))
+print(paste("Area After Scaling:", area(r2)))
 
 # ==========================================
 # 9. 查看类和方法信息
 # ==========================================
-print("\n=== 查看类和方法信息 ===")
+print("\n=== Viewing Class and Method Info ===")
 
 # 查看对象的类
-print(paste("p1 的类:", class(p1)))
+print(paste("p1 Class:", class(p1)))
 
 # 查看某个泛型函数的所有方法
-print("print_info 的所有方法:")
+print("All methods for print_info:")
 print(methods("print_info"))
 
 # 查看对象的结构
@@ -265,20 +265,20 @@ str(p1)
 # ==========================================
 # 10. S3 类的优缺点
 # ==========================================
-print("\n=== S3 类的总结 ===")
+print("\n=== S3 Class Summary ===")
 cat("
-S3 类的优点:
-- 简单易用，不需要正式的类定义
-- 灵活，可以随时添加新类和新方法
-- R 中最常用的面向对象系统
+S3 Class Advantages:
+- Simple and easy to use, no formal class definition required
+- Flexible, can add new classes and methods at any time
+- The most commonly used object-oriented system in R
 
-S3 类的缺点:
-- 没有正式的类定义，容易出错
-- 没有访问控制 (所有属性都是公开的)
-- 方法分派只在第一个参数上
+S3 Class Disadvantages:
+- No formal class definition, error-prone
+- No access control (all attributes are public)
+- Method dispatch only on the first argument
 
-适用场景:
-- 快速原型开发
-- 简单的数据结构封装
-- 为现有泛型函数 (print, summary, plot) 添加方法
+Applicable Scenarios:
+- Rapid prototype development
+- Simple data structure encapsulation
+- Adding methods to existing generic functions (print, summary, plot)
 ")

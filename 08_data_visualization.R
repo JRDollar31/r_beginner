@@ -7,7 +7,7 @@
 # ==========================================
 # 1. 准备数据
 # ==========================================
-print("=== 准备示例数据 ===")
+print("=== Preparing Sample Data ===")
 
 # 设置随机种子，保证每次运行结果一致
 set.seed(123)
@@ -15,23 +15,23 @@ set.seed(123)
 # 创建一些示例数据
 # 学生成绩数据
 students <- data.frame(
-  name = paste0("学生", 1:10),
+  name = paste0("Student", 1:10),
   math = sample(60:100, 10, replace = TRUE),
   english = sample(60:100, 10, replace = TRUE),
   science = sample(60:100, 10, replace = TRUE)
 )
 
-print("学生成绩数据:")
+print("Student Grades Data:")
 print(students)
 
 # 销售数据
 sales_data <- data.frame(
-  month = c("1 月", "2 月", "3 月", "4 月", "5 月", "6 月"),
+  month = c("Jan", "Feb", "Mar", "Apr", "May", "Jun"),
   sales = c(120, 150, 180, 140, 200, 220),
   profit = c(30, 45, 55, 40, 65, 75)
 )
 
-print("销售数据:")
+print("Sales Data:")
 print(sales_data)
 
 # 正态分布数据
@@ -40,34 +40,34 @@ normal_data <- rnorm(1000, mean = 50, sd = 10)
 # ==========================================
 # 2. 条形图 (Bar Plot)
 # ==========================================
-print("\n=== 条形图 ===")
+print("\n=== Bar Plot ===")
 
 # 简单条形图
 barplot(
   sales_data$sales,
   names.arg = sales_data$month,
-  main = "月度销售额",
-  xlab = "月份",
-  ylab = "销售额 (万元)",
+  main = "Monthly Sales",
+  xlab = "Month",
+  ylab = "Sales (10k USD)",
   col = "steelblue",
   border = "white"
 )
 
 # 等待用户按键 (防止图形一闪而过)
-cat("条形图已绘制，按 Enter 继续...")
+cat("Bar plot created. Press Enter to continue...")
 line <- readline()
 
 # 横向条形图
 barplot(
   sales_data$sales,
   names.arg = sales_data$month,
-  main = "月度销售额 (横向)",
-  xlab = "销售额 (万元)",
+  main = "Monthly Sales (Horizontal)",
+  xlab = "Sales (10k USD)",
   col = "coral",
   horiz = TRUE
 )
 
-cat("横向条形图已绘制，按 Enter 继续...")
+cat("Horizontal bar plot created. Press Enter to continue...")
 line <- readline()
 
 # 堆叠条形图
@@ -76,74 +76,74 @@ barplot(
   t(scores_matrix),  # transpose so that each student is a group of bars
   beside = TRUE,     # side-by-side bars
   names.arg = students$name,  # one per student
-  main = "学生各科成绩",
-  xlab = "学生",
-  ylab = "分数",
+  main = "Student Grades by Subject",
+  xlab = "Student",
+  ylab = "Grade",
   col = c("red", "green", "blue"),
-  legend.text = c("数学", "英语", "科学"),
+  legend.text = c("Math", "English", "Science"),
   args.legend = list(x = "topright", cex = 0.8)
 )
 
-cat("堆叠条形图已绘制，按 Enter 继续...")
+cat("Stacked bar plot created. Press Enter to continue...")
 line <- readline()
 
 # ==========================================
 # 3. 饼图 (Pie Chart)
 # ==========================================
-print("\n=== 饼图 ===")
+print("\n=== Pie Chart ===")
 
 # 简单饼图
 pie(
   sales_data$sales,
   labels = sales_data$month,
-  main = "月度销售占比",
+  main = "Monthly Sales Share",
   col = rainbow(length(sales_data$month))
 )
 
-cat("饼图已绘制，按 Enter 继续...")
+cat("Pie chart created. Press Enter to continue...")
 line <- readline()
 
 # 带百分比的饼图
 labels <- paste0(
-  sales_data$month, 
-  " (", 
-  round(sales_data$sales / sum(sales_data$sales) * 100, 1), 
+  sales_data$month,
+  " (",
+  round(sales_data$sales / sum(sales_data$sales) * 100, 1),
   "%)"
 )
 pie(
   sales_data$sales,
   labels = labels,
-  main = "月度销售占比 (带百分比)",
+  main = "Monthly Sales Share (with %)",
   col = c("lightblue", "lightgreen", "lightpink", "lightyellow", "lightgray", "purple")
 )
 
-cat("带百分比的饼图已绘制，按 Enter 继续...")
+cat("Pie chart with percentages created. Press Enter to continue...")
 line <- readline()
 
 # ==========================================
 # 4. 直方图 (Histogram)
 # ==========================================
-print("\n=== 直方图 ===")
+print("\n=== Histogram ===")
 
 # 简单直方图
 hist(
   normal_data,
-  main = "正态分布直方图",
-  xlab = "数值",
-  ylab = "频数",
+  main = "Normal Distribution Histogram",
+  xlab = "Value",
+  ylab = "Frequency",
   col = "lightblue",
   border = "white"
 )
 
-cat("直方图已绘制，按 Enter 继续...")
+cat("Histogram created. Press Enter to continue...")
 line <- readline()
 
 # 带密度曲线的直方图
 hist(
   normal_data,
-  main = "直方图 + 密度曲线",
-  xlab = "数值",
-  ylab = "密度",
+  main = "Histogram + Density Curve",
+  xlab = "Value",
+  ylab = "Density",
   col = "lightblue",
   border = "white",
   freq = FALSE  # 显示密度而不是频数
@@ -163,34 +163,34 @@ curve(
 
 legend(
   "topright",
-  legend = c("密度曲线", "理论正态曲线"),
+  legend = c("Density Curve", "Theoretical Normal Curve"),
   col = c("red", "blue"),
   lwd = 2,
   lty = c(1, 2)
 )
 
-cat("带密度曲线的直方图已绘制，按 Enter 继续...")
+cat("Histogram with density curve created. Press Enter to continue...")
 line <- readline()
 
 # ==========================================
 # 5. 折线图 (Line Plot)
 # ==========================================
-print("\n=== 折线图 ===")
+print("\n=== Line Plot ===")
 
 # 简单折线图
 plot(
   sales_data$month,
   sales_data$sales,
   type = "l",  # l = line
-  main = "月度销售趋势",
-  xlab = "月份",
-  ylab = "销售额 (万元)",
+  main = "Monthly Sales Trend",
+  xlab = "Month",
+  ylab = "Sales (10k USD)",
   col = "blue",
   lwd = 2,
   xlim = c(1, length(sales_data$month))  # 设置 x 轴范围
 )
 
-cat("折线图已绘制，按 Enter 继续...")
+cat("Line plot created. Press Enter to continue...")
 line <- readline()
 
 # 多条折线图
@@ -198,9 +198,9 @@ plot(
   sales_data$month,
   sales_data$sales,
   type = "l",
-  main = "销售与利润趋势",
-  xlab = "月份",
-  ylab = "金额 (万元)",
+  main = "Sales and Profit Trend",
+  xlab = "Month",
+  ylab = "Amount (10k USD)",
   col = "blue",
   lwd = 2,
   xlim = c(1, length(sales_data$month)),  # 设置 x 轴范围
@@ -208,9 +208,9 @@ plot(
 )
 
 lines(sales_data$month, sales_data$profit, col = "red", lwd = 2)
-legend("topleft", legend = c("销售额", "利润"), col = c("blue", "red"), lwd = 2)
+legend("topleft", legend = c("Sales", "Profit"), col = c("blue", "red"), lwd = 2)
 
-cat("多条折线图已绘制，按 Enter 继续...")
+cat("Multiple line plot created. Press Enter to continue...")
 line <- readline()
 
 # 带数据点的折线图
@@ -218,9 +218,9 @@ plot(
   sales_data$month,
   sales_data$sales,
   type = "b",  # b = both (线和点)
-  main = "月度销售额 (带数据点)",
-  xlab = "月份",
-  ylab = "销售额 (万元)",
+  main = "Monthly Sales (with Data Points)",
+  xlab = "Month",
+  ylab = "Sales (10k USD)",
   col = "green",
   lwd = 2,
   pch = 19,   # 点的形状
@@ -228,13 +228,13 @@ plot(
   xlim = c(1, length(sales_data$month))  # 设置 x 轴范围
 )
 
-cat("带数据点的折线图已绘制，按 Enter 继续...")
+cat("Line plot with data points created. Press Enter to continue...")
 line <- readline()
 
 # ==========================================
 # 6. 散点图 (Scatter Plot)
 # ==========================================
-print("\n=== 散点图 ===")
+print("\n=== Scatter Plot ===")
 
 # 创建更多数据
 n <- 50
@@ -249,23 +249,23 @@ scatter_data$weight <- 0.5 * scatter_data$height + rnorm(n, 0, 5)
 plot(
   scatter_data$height,
   scatter_data$weight,
-  main = "身高 vs 体重",
-  xlab = "身高 (cm)",
-  ylab = "体重 (kg)",
+  main = "Height vs Weight",
+  xlab = "Height (cm)",
+  ylab = "Weight (kg)",
   pch = 19,
   col = "purple"
 )
 
-cat("散点图已绘制，按 Enter 继续...")
+cat("Scatter plot created. Press Enter to continue...")
 line <- readline()
 
 # 带回归线的散点图
 plot(
   scatter_data$height,
   scatter_data$weight,
-  main = "身高 vs 体重 (带回归线)",
-  xlab = "身高 (cm)",
-  ylab = "体重 (kg)",
+  main = "Height vs Weight (with Regression Line)",
+  xlab = "Height (cm)",
+  ylab = "Weight (kg)",
   pch = 19,
   col = "purple"
 )
@@ -275,95 +275,95 @@ model <- lm(weight ~ height, data = scatter_data)
 abline(model, col = "red", lwd = 2)
 
 # 添加图例
-legend("topleft", legend = "回归线", col = "red", lwd = 2)
+legend("topleft", legend = "Regression Line", col = "red", lwd = 2)
 
-cat("带回归线的散点图已绘制，按 Enter 继续...")
+cat("Scatter plot with regression line created. Press Enter to continue...")
 line <- readline()
 
 # ==========================================
 # 7. 箱线图 (Box Plot)
 # ==========================================
-print("\n=== 箱线图 ===")
+print("\n=== Box Plot ===")
 
 # 简单箱线图
 boxplot(
   students$math, students$english, students$science,
-  names = c("数学", "英语", "科学"),
-  main = "各科成绩分布",
-  ylab = "分数",
+  names = c("Math", "English", "Science"),
+  main = "Grade Distribution by Subject",
+  ylab = "Grade",
   col = c("pink", "lightblue", "lightgreen")
 )
 
-cat("箱线图已绘制，按 Enter 继续...")
+cat("Box plot created. Press Enter to continue...")
 line <- readline()
 
 # 公式形式的箱线图
 # 创建分组数据
-group <- rep(c("A 组", "B 组", "C 组"), each = 30)
+group <- rep(c("Group A", "Group B", "Group C"), each = 30)
 values <- c(rnorm(30, 50, 5), rnorm(30, 55, 8), rnorm(30, 45, 10))
 
 boxplot(
   values ~ group,
-  main = "不同组的数值分布",
-  xlab = "组别",
-  ylab = "数值",
+  main = "Value Distribution by Group",
+  xlab = "Group",
+  ylab = "Value",
   col = c("orange", "cyan", "magenta")
 )
 
-cat("公式形式的箱线图已绘制，按 Enter 继续...")
+cat("Formula-style box plot created. Press Enter to continue...")
 line <- readline()
 
 # ==========================================
 # 8. 多面板图形
 # ==========================================
-print("\n=== 多面板图形 ===")
+print("\n=== Multi-panel Plots ===")
 
 # 使用 par(mfrow) 创建多面板
 par(mfrow = c(2, 2))  # 2 行 2 列
 
 # 图 1: 条形图
 barplot(sales_data$sales, names.arg = sales_data$month,
-        main = "销售额", col = "steelblue")
+        main = "Sales", col = "steelblue")
 
 # 图 2: 饼图
 pie(sales_data$sales, labels = sales_data$month,
-    main = "销售占比", col = rainbow(6))
+    main = "Sales Share", col = rainbow(6))
 
 # 图 3: 折线图
 plot(sales_data$month, sales_data$sales, type = "b",
-     main = "销售趋势", col = "green", pch = 19,
+     main = "Sales Trend", col = "green", pch = 19,
      xlim = c(1, length(sales_data$month)))
 
 # 图 4: 直方图
-hist(normal_data, main = "数据分布", col = "lightblue", border = "white")
+hist(normal_data, main = "Data Distribution", col = "lightblue", border = "white")
 
 # 重置为单面板
 par(mfrow = c(1, 1))
 
-cat("多面板图形已绘制，按 Enter 继续...")
+cat("Multi-panel plot created. Press Enter to continue...")
 line <- readline()
 
 # ==========================================
 # 9. 图形参数详解
 # ==========================================
-print("\n=== 图形参数演示 ===")
+print("\n=== Graphics Parameters Demo ===")
 
 # 创建一组对比图
 par(mfrow = c(2, 2))
 
 # 不同的点形状 (pch)
-plot(1:10, 1:10, pch = 19, main = "pch=19 (实心圆)", cex = 2)
-plot(1:10, 1:10, pch = 17, main = "pch=17 (实心三角)", cex = 2)
-plot(1:10, 1:10, pch = 15, main = "pch=15 (实心方块)", cex = 2)
-plot(1:10, 1:10, pch = 8, main = "pch=8 (星号)", cex = 2)
+plot(1:10, 1:10, pch = 19, main = "pch=19 (Solid Circle)", cex = 2)
+plot(1:10, 1:10, pch = 17, main = "pch=17 (Solid Triangle)", cex = 2)
+plot(1:10, 1:10, pch = 15, main = "pch=15 (Solid Square)", cex = 2)
+plot(1:10, 1:10, pch = 8, main = "pch=8 (Asterisk)", cex = 2)
 
 par(mfrow = c(1, 1))
 
-cat("点形状演示已绘制，按 Enter 继续...")
+cat("Point shape demo created. Press Enter to continue...")
 line <- readline()
 
 # 不同的线条类型 (lty)
-plot(1:10, 1:10, type = "n", main = "线条类型 (lty)", xlab = "", ylab = "")
+plot(1:10, 1:10, type = "n", main = "Line Types (lty)", xlab = "", ylab = "")
 lines(1:10, 1:10, lty = 1, lwd = 2)      # 实线
 lines(1:10, 2:11, lty = 2, lwd = 2)      # 虚线
 lines(1:10, 3:12, lty = 3, lwd = 2)      # 点线
@@ -371,62 +371,62 @@ lines(1:10, 4:13, lty = 4, lwd = 2)      # 点划线
 legend("topleft", legend = c("lty=1", "lty=2", "lty=3", "lty=4"),
        lty = 1:4, lwd = 2)
 
-cat("线条类型演示已绘制，按 Enter 继续...")
+cat("Line type demo created. Press Enter to continue...")
 line <- readline()
 
 # ==========================================
 # 10. 保存图形到文件
 # ==========================================
-print("\n=== 保存图形到文件 ===")
+print("\n=== Saving Graphics to Files ===")
 
 # 保存为 PNG
 png("sales_chart.png", width = 800, height = 600, res = 100)
 barplot(
   sales_data$sales,
   names.arg = sales_data$month,
-  main = "月度销售额",
-  xlab = "月份",
-  ylab = "销售额 (万元)",
+  main = "Monthly Sales",
+  xlab = "Month",
+  ylab = "Sales (10k USD)",
   col = "steelblue"
 )
 dev.off()
-print("已保存：sales_chart.png")
+print("Saved: sales_chart.png")
 
 # 保存为 PDF
 pdf("sales_analysis.pdf", width = 10, height = 8)
 par(mfrow = c(2, 2))
-barplot(sales_data$sales, names.arg = sales_data$month, main = "销售额", col = "steelblue")
-pie(sales_data$sales, labels = sales_data$month, main = "销售占比")
-plot(sales_data$month, sales_data$sales, type = "b", main = "销售趋势", col = "green", xlim = c(1, length(sales_data$month)))
-plot(sales_data$month, sales_data$profit, type = "b", main = "利润趋势", col = "red", xlim = c(1, length(sales_data$month)))
+barplot(sales_data$sales, names.arg = sales_data$month, main = "Sales", col = "steelblue")
+pie(sales_data$sales, labels = sales_data$month, main = "Sales Share")
+plot(sales_data$month, sales_data$sales, type = "b", main = "Sales Trend", col = "green", xlim = c(1, length(sales_data$month)))
+plot(sales_data$month, sales_data$profit, type = "b", main = "Profit Trend", col = "red", xlim = c(1, length(sales_data$month)))
 dev.off()
-print("已保存：sales_analysis.pdf")
+print("Saved: sales_analysis.pdf")
 
 # ==========================================
 # 11. 常用图形总结
 # ==========================================
-print("\n=== 图表类型总结 ===")
+print("\n=== Chart Type Summary ===")
 cat("
-1. 条形图 (barplot)     - 比较不同类别的数据
-2. 饼图 (pie)           - 显示各部分占总体的比例
-3. 直方图 (hist)        - 显示数据的分布情况
-4. 折线图 (plot type='l') - 显示数据随时间的变化趋势
-5. 散点图 (plot)        - 显示两个变量之间的关系
-6. 箱线图 (boxplot)     - 显示数据的分布特征和异常值
+1. Bar Plot (barplot)        - Compare data across categories
+2. Pie Chart (pie)           - Show proportion of parts to whole
+3. Histogram (hist)          - Show data distribution
+4. Line Plot (plot type='l') - Show data trends over time
+5. Scatter Plot (plot)       - Show relationship between two variables
+6. Box Plot (boxplot)        - Show data distribution features and outliers
 
-常用参数:
-- main: 标题
-- xlab, ylab: 坐标轴标签
-- col: 颜色
-- pch: 点的形状
-- lty: 线条类型
-- lwd: 线条宽度
-- cex: 文字和符号的缩放比例
+Common Parameters:
+- main: Title
+- xlab, ylab: Axis labels
+- col: Color
+- pch: Point shape
+- lty: Line type
+- lwd: Line width
+- cex: Text and symbol scaling
 
-图形保存:
-- png() ... dev.off()  保存为 PNG
-- pdf() ... dev.off()  保存为 PDF
-- jpeg() ... dev.off() 保存为 JPEG
+Saving Graphics:
+- png() ... dev.off()  Save as PNG
+- pdf() ... dev.off()  Save as PDF
+- jpeg() ... dev.off() Save as JPEG
 ")
 
-print("\n=== 演示完成! ===")
+print("\n=== Demo Complete! ===")
