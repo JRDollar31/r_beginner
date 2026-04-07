@@ -179,23 +179,25 @@ print("\n=== Line Plot ===")
 
 # 简单折线图
 plot(
-  sales_data$month,
+  seq_along(sales_data$sales),
   sales_data$sales,
-  type = "l",  # l = line
+  type = "l",
   main = "Monthly Sales Trend",
   xlab = "Month",
   ylab = "Sales (10k USD)",
   col = "blue",
   lwd = 2,
-  xlim = c(1, length(sales_data$month))  # 设置 x 轴范围
+  xaxt = "n",
+  xlim = c(1, length(sales_data$month))
 )
+axis(1, at = seq_along(sales_data$month), labels = sales_data$month)
 
 cat("Line plot created. Press Enter to continue...")
 line <- readline()
 
 # 多条折线图
 plot(
-  sales_data$month,
+  seq_along(sales_data$sales),
   sales_data$sales,
   type = "l",
   main = "Sales and Profit Trend",
@@ -203,11 +205,13 @@ plot(
   ylab = "Amount (10k USD)",
   col = "blue",
   lwd = 2,
-  xlim = c(1, length(sales_data$month)),  # 设置 x 轴范围
+  xaxt = "n",
+  xlim = c(1, length(sales_data$month)),
   ylim = c(0, max(sales_data$sales, sales_data$profit))
 )
+axis(1, at = seq_along(sales_data$month), labels = sales_data$month)
 
-lines(sales_data$month, sales_data$profit, col = "red", lwd = 2)
+lines(seq_along(sales_data$profit), sales_data$profit, col = "red", lwd = 2)
 legend("topleft", legend = c("Sales", "Profit"), col = c("blue", "red"), lwd = 2)
 
 cat("Multiple line plot created. Press Enter to continue...")
@@ -215,18 +219,20 @@ line <- readline()
 
 # 带数据点的折线图
 plot(
-  sales_data$month,
+  seq_along(sales_data$sales),
   sales_data$sales,
-  type = "b",  # b = both (线和点)
+  type = "b",
   main = "Monthly Sales (with Data Points)",
   xlab = "Month",
   ylab = "Sales (10k USD)",
   col = "green",
   lwd = 2,
-  pch = 19,   # 点的形状
-  cex = 1.5,  # 点的大小
-  xlim = c(1, length(sales_data$month))  # 设置 x 轴范围
+  pch = 19,
+  cex = 1.5,
+  xaxt = "n",
+  xlim = c(1, length(sales_data$month))
 )
+axis(1, at = seq_along(sales_data$month), labels = sales_data$month)
 
 cat("Line plot with data points created. Press Enter to continue...")
 line <- readline()
@@ -319,25 +325,21 @@ line <- readline()
 print("\n=== Multi-panel Plots ===")
 
 # 使用 par(mfrow) 创建多面板
-par(mfrow = c(2, 2))  # 2 行 2 列
+par(mfrow = c(2, 2))
 
-# 图 1: 条形图
 barplot(sales_data$sales, names.arg = sales_data$month,
         main = "Sales", col = "steelblue")
 
-# 图 2: 饼图
 pie(sales_data$sales, labels = sales_data$month,
     main = "Sales Share", col = rainbow(6))
 
-# 图 3: 折线图
-plot(sales_data$month, sales_data$sales, type = "b",
+plot(seq_along(sales_data$sales), sales_data$sales, type = "b",
      main = "Sales Trend", col = "green", pch = 19,
-     xlim = c(1, length(sales_data$month)))
+     xaxt = "n", xlim = c(1, length(sales_data$month)))
+axis(1, at = seq_along(sales_data$month), labels = sales_data$month)
 
-# 图 4: 直方图
 hist(normal_data, main = "Data Distribution", col = "lightblue", border = "white")
 
-# 重置为单面板
 par(mfrow = c(1, 1))
 
 cat("Multi-panel plot created. Press Enter to continue...")
@@ -397,8 +399,10 @@ pdf("sales_analysis.pdf", width = 10, height = 8)
 par(mfrow = c(2, 2))
 barplot(sales_data$sales, names.arg = sales_data$month, main = "Sales", col = "steelblue")
 pie(sales_data$sales, labels = sales_data$month, main = "Sales Share")
-plot(sales_data$month, sales_data$sales, type = "b", main = "Sales Trend", col = "green", xlim = c(1, length(sales_data$month)))
-plot(sales_data$month, sales_data$profit, type = "b", main = "Profit Trend", col = "red", xlim = c(1, length(sales_data$month)))
+plot(seq_along(sales_data$sales), sales_data$sales, type = "b", main = "Sales Trend", col = "green", xaxt = "n", xlim = c(1, length(sales_data$month)))
+axis(1, at = seq_along(sales_data$month), labels = sales_data$month)
+plot(seq_along(sales_data$profit), sales_data$profit, type = "b", main = "Profit Trend", col = "red", xaxt = "n", xlim = c(1, length(sales_data$month)))
+axis(1, at = seq_along(sales_data$month), labels = sales_data$month)
 dev.off()
 print("Saved: sales_analysis.pdf")
 

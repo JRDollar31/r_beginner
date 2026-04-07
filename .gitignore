@@ -49,3 +49,5 @@ po/*~
 rsconnect/
 *.pdf
 *.png
+.ipynb_checkpoints/*
+.virtual_documents/*
